@@ -5,6 +5,8 @@ description: Prepare and verify a user-ready software release from a known sourc
 
 # Sakura Release
 
+When maintaining or resuming project records, use [Active Operating Model](../../knowledge/ACTIVE_OPERATING_MODEL.md) for their ownership and continuity rules.
+
 Produce the exact delivery state requested by the user without confusing a working development environment with a verified release.
 
 Generate and maintain version policy, commit IDs, release states, build configuration, checklists, and artifact audits by default. Explain or show them when useful or requested, but do not require the user to operate release mechanics. Lead with whether the result can currently be previewed only in the development environment or has been prepared as a clean version another person can open or install, how to use it, and any visible limitation.
@@ -17,11 +19,11 @@ Generate and maintain version policy, commit IDs, release states, build configur
 - Use the fixed-width decimal display sequence from `../../knowledge/PROJECT_ARCHITECTURE_AND_VERSIONING.md` as the Sakura Dev default when the project has no established version policy. Keep the exact display version in project and user-facing release records, and normalize only the machine metadata when a package format requires strict semantic versioning.
 - Advance the display version once for each Git commit or completed bug-fix change. A bug fix and its recording commit are one increment rather than two; uncommitted edits, autosaves, test reruns, caches, and abandoned attempts do not increment it.
 - Include the version update in the same commit as its triggering work. Never create a separate version-only commit after the work, because that commit would trigger another increment.
-- Require separate authorization for production deployment, publication, payment, credential use, irreversible migration, or destructive external action.
+- Check authorization for production deployment, publication, payment, credential use, irreversible migration, or destructive external action. Reuse existing authorization within its scope; ask only for authority that is actually missing.
 
 ## Build the release
 
-- Use a known commit or equivalent recoverable source state.
+- Use a known commit or equivalent recoverable source state. Maintain version accounting and artifact history in the project's single release record rather than copying mutable versions into other state files.
 - Build from a clean checkout or isolated worktree when uncommitted or local-only state could affect the artifact.
 - Use the real production or distribution configuration and include required runtime assets and dependencies.
 - Treat the repository-local project-state `.sakura/` directory as project-specific development state. Keep it with the development project for continuity, but unconditionally exclude it from every user-facing archive, installer, package, source export, deployment bundle, and other release artifact.

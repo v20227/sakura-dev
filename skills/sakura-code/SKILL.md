@@ -5,6 +5,8 @@ description: Implement a confirmed software feature, repair, or refactor within 
 
 # Sakura Code
 
+When maintaining or resuming project records, use [Active Operating Model](../../knowledge/ACTIVE_OPERATING_MODEL.md) for their ownership and continuity rules.
+
 Produce the smallest complete and verifiable code change that satisfies the current outcome.
 
 Keep code structure, affected files, commands, tests, implementation stages, and tool details concise by default. Explain or show them when useful or requested, but do not require the user to interpret or operate them. Lead with the visible change, how the user can try it, a blocker they can act on, or the next visible result.
@@ -22,7 +24,7 @@ Keep code structure, affected files, commands, tests, implementation stages, and
 - Keep frontend and backend implementations separate. Share request, response, validation, error, and event shapes through the project's contract boundary rather than importing the other side's source or duplicating handwritten types.
 - Do not turn `shared`, `utils`, `common`, `helpers`, managers, factories, or wrappers into default destinations. Require a stable responsibility and evidenced reuse.
 - Create only layers and directories required by the accepted result. Do not generate empty speculative architecture.
-- Replace parallel old/new implementations only when compatibility is accepted and has a removal condition. After the replacement is verified, remove superseded routes, semantics, and unreachable code within the accepted scope.
+- Retain parallel old/new implementations only when compatibility requires them and has a removal condition. After a replacement is verified, remove superseded routes, semantics, and unreachable code within the accepted scope.
 - Keep inputs, state transitions, failures, permissions, and sensitive data correct at their real boundaries.
 - Add or update focused tests when they provide meaningful feedback for changed behavior.
 

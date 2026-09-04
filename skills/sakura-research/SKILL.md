@@ -5,6 +5,8 @@ description: Verify external technical facts that materially affect an active so
 
 # Sakura Research
 
+When maintaining or resuming project records, use [Active Operating Model](../../knowledge/ACTIVE_OPERATING_MODEL.md) for their ownership and continuity rules.
+
 Answer the smallest set of external questions that can change the current implementation, plan, verification method, or risk decision.
 
 Keep search strategy, source triage, implementation patterns, and unresolved technical questions concise by default. Explain or show them when useful or requested, but do not require the user to perform the research. Lead with the product-relevant conclusion, a meaningful tradeoff, or a decision the user must make. Provide concise source links when they establish a current fact or when requested.

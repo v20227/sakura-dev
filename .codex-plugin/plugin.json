@@ -1,6 +1,6 @@
 {
   "name": "sakura-dev",
-  "version": "0.100.1+codex.20260903130253",
+  "version": "0.100.2+codex.20260904195029",
   "description": "Guide and complete software projects from natural-language goals by generating and maintaining product requirements, acceptance criteria, plans, implementation, verification, delegation, and releases.",
   "author": {
     "name": "Sakura Dev"

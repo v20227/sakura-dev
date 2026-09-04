@@ -5,6 +5,8 @@ description: Convert an accepted software outcome and current project facts into
 
 # Sakura Plan
 
+When maintaining or resuming project records, use [Active Operating Model](../../knowledge/ACTIVE_OPERATING_MODEL.md) for their ownership and continuity rules.
+
 Plan only enough to make the next useful software result executable, verifiable, and recoverable.
 
 Generate and maintain the development plan, dependencies, sequencing, branches, worktrees, checkpoints, and recovery details by default. The user may inspect all of them and may edit or maintain the development plan and Roadmap. Codex continues to operate branches, worktrees, checkpoints, and recovery mechanics. Lead with the next visible result, any meaningful product tradeoff, and any decision that genuinely belongs to the user.
@@ -14,7 +16,7 @@ Generate and maintain the development plan, dependencies, sequencing, branches, 
 - Reinspect the current project, existing user changes, architecture, commands, dependencies, and applicable acceptance criteria.
 - Correct plan assumptions that conflict with repository or runtime evidence.
 - Identify the smallest working vertical slice that produces user-visible value.
-- For a cross-boundary feature, identify the applicable frontend, contract, backend, database, integration, and end-to-end work. Record why any omitted boundary is unnecessary rather than creating empty scaffolding.
+- For a cross-boundary feature, identify the applicable frontend, contract, backend, database, integration, and end-to-end work. Explain an omitted boundary only when its absence could change the accepted result; do not create empty scaffolding.
 - Keep one primary workstream active and place non-blocking ideas, polish, speculative architecture, and unrelated cleanup outside it.
 
 ## Define executable work

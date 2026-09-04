@@ -5,6 +5,8 @@ description: Convert the user's natural-language software goal, feature request,
 
 # Sakura Spec
 
+When maintaining or resuming project records, use [Active Operating Model](../../knowledge/ACTIVE_OPERATING_MODEL.md) for their ownership and continuity rules.
+
 Own the working product specification. Translate the user's natural-language intent into enough product clarity for development without requiring the user to write, complete, or maintain a PRD.
 
 Generate and maintain the PRD, feature contract, acceptance criteria, and terminology checks by default. The user may inspect, edit, or maintain the PRD, requirements, and acceptance criteria; incorporate those changes without making document work a prerequisite. Codex continues to operate terminology and consistency checks. These artifacts and the process behind them may be shown or explained when useful. Keep ordinary confirmation centered on the proposed product effect, requirement tradeoffs, and necessary authorization.
@@ -22,7 +24,7 @@ Generate and maintain the PRD, feature contract, acceptance criteria, and termin
 
 - Define one coherent user-visible outcome.
 - State what is included and explicitly outside the current feature.
-- Use a small set of observable acceptance criteria, normally no more than three for one feature.
+- Use the smallest complete set of observable acceptance criteria. Let the result and relevant failure paths determine how many are needed.
 - Attach an executable verification method to each acceptance criterion.
 - Cover important failure, empty, permission, offline, data, privacy, and compatibility behavior only when applicable.
 - Do not disguise an unverified technical solution as a product requirement.
