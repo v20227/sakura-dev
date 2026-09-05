@@ -20,6 +20,7 @@ Keep commands, test layers, environment details, Evidence IDs, raw output, and s
 - For a full-stack outcome, verify the applicable contract, backend, data, frontend, integration, and end-to-end path. Separate frontend and backend results do not prove their integration.
 - Verify affected architecture boundaries: no forbidden frontend/backend or database dependency, no business logic added to composition entrypoints, no duplicate contract, and no superseded reachable implementation after replacement.
 - Select checks for the actual change and risk. Explain omitted checks when they affect confidence in the accepted result; do not enumerate irrelevant checks merely to mark them not applicable.
+- Once the required checks pass on the current source or artifact, finish verification. Expand or repeat checks only when new changes, failures, or a specific unresolved risk justify it; do not rerun passing checks solely to seek more confidence.
 
 ## Preserve evidence integrity
 
