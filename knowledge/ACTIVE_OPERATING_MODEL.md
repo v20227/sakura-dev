@@ -53,7 +53,7 @@ Use a small, complete set of observable acceptance conditions with the relevant 
 
 Record only checks that ran and behaviors that were observed. Bind evidence to its source or artifact and environment. Reverify affected behavior after a relevant change. Distinguish a passing component check, integrated user path, development preview, verified release, and actual publication.
 
-After one unsuccessful repair, require new evidence before repeating its direction. After two unsuccessful repairs, use a fresh diagnosis context with the reproduction and failed approaches. Keep the same problem's repair history across contexts. If diagnosis still cannot support a repair, change the implementation approach, defer independent work, restore a recoverable state when appropriate, or resolve the specific missing product decision or prerequisite. Do not silently reduce the accepted user outcome.
+Use [Sakura Fix](../skills/sakura-fix/SKILL.md) for evidence-led recovery, two-failure escalation, and the fallback when a fresh native context is unavailable or not permitted. Stop unsuccessful repair directions, preserve the same problem's history, and continue independent authorized work where useful. Do not silently reduce the accepted user outcome.
 
 ## Architecture, versions, and delivery
 

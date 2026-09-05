@@ -16,7 +16,7 @@ Keep commands, test layers, environment details, Evidence IDs, raw output, and s
 - Start with the fastest check that directly exercises the changed behavior.
 - Use the project's existing test and build stack before introducing new verification machinery.
 - Run broader type, lint, unit, integration, build, runtime, browser, API, CLI, migration, or package checks according to the affected behavior and risk.
-- Exercise the main user path and important failure or boundary behavior when possible.
+- Exercise the main user path and important failure or boundary behavior when possible. Match evidence to the claimed effect: inspect visual outcomes in the actual interface and lifecycle requirements across the relevant runtime transitions. Source inspection and successful builds alone do not prove those outcomes.
 - For a full-stack outcome, verify the applicable contract, backend, data, frontend, integration, and end-to-end path. Separate frontend and backend results do not prove their integration.
 - Verify affected architecture boundaries: no forbidden frontend/backend or database dependency, no business logic added to composition entrypoints, no duplicate contract, and no superseded reachable implementation after replacement.
 - Select checks for the actual change and risk. Explain omitted checks when they affect confidence in the accepted result; do not enumerate irrelevant checks merely to mark them not applicable.
