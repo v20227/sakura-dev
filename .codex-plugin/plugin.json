@@ -1,7 +1,7 @@
 {
   "name": "sakura-dev",
-  "version": "0.100.5+codex.20260905120124",
-  "description": "Guide and complete software projects from natural-language goals by generating and maintaining product requirements, acceptance criteria, plans, implementation, verification, delegation, and releases.",
+  "version": "0.100.6+codex.20260906142809",
+  "description": "Guide software projects from natural-language goals through implementation, verification, structural simplification, security review, and clean releases.",
   "author": {
     "name": "Sakura Dev"
   },
@@ -10,6 +10,8 @@
     "project workflow",
     "delegation",
     "verification",
+    "code simplification",
+    "security review",
     "release"
   ],
   "skills": "./skills/",

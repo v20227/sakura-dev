@@ -26,6 +26,7 @@ Codex generates and maintains the PRD, feature contract, acceptance criteria, an
 - State what is included and explicitly outside the current feature.
 - Use the smallest complete set of observable acceptance criteria. Let the result and relevant failure paths determine how many are needed.
 - Attach an executable verification method to each acceptance criterion.
+- Carry earlier accepted behavior into subsequent corrections and additions. Mark a condition superseded only when the user changes it; an implementation shortcut or optimization does not change the requirement. Update affected work items and checks before implementing a material revision.
 - When a requested effect depends on a reference product or platform, capture its observable behavior and required lifecycle in acceptance. A similar interface or compatible plugin entrypoint does not establish matching runtime behavior.
 - Cover important failure, empty, permission, offline, data, privacy, and compatibility behavior only when applicable.
 - Do not disguise an unverified technical solution as a product requirement.

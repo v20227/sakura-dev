@@ -1,6 +1,6 @@
 # Current Workstream
 
-Codex turns natural-language intent into this working PRD, acceptance contract, and execution plan. The user may inspect, edit, or maintain it; document completion is never a prerequisite for development.
+Codex maintains the required outcome, acceptance, and executable work before implementation. The user may inspect, edit, or maintain them without having to write or approve these records. Reuse established equivalent records and omit fields that do not apply.
 
 - Workstream ID and name:
 - Roadmap item: [ROADMAP.md](ROADMAP.md)
@@ -12,6 +12,7 @@ Codex turns natural-language intent into this working PRD, acceptance contract, 
 - What the user will do:
 - What the system will do:
 - What the user will receive:
+- Earlier accepted behavior this work must preserve:
 
 ## Scope
 
@@ -36,7 +37,15 @@ Record only the steps needed to implement and verify the accepted outcome. A cle
 - Owning modules and affected boundaries:
 - Relevant frontend, contract, backend, data, or integration changes:
 - Existing implementation replaced, compatibility need, and removal condition:
-- Execution and verification steps:
+
+| Item ID | Concrete result and owning area | Prerequisites | Acceptance / check reference | State |
+|---|---|---|---|---|
+|  |  |  |  | PENDING |
+
+- Selected dependency-ready item:
+- Exact next action: maintain in STATE.md.
+
+Use separate items for meaningful dependencies and integrated verification. Update these same items on corrections; keep completed work and prior failures recoverable. Reference acceptance results above rather than duplicating them in item state.
 
 Use ARCHITECTURE.md for existing ownership. Describe only this workstream's changes here, and update the stable map after verification. Omit inapplicable fields.
 

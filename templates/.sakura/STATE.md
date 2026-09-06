@@ -33,6 +33,8 @@ The parent maintains this single record of assignment identity, recoverable hand
 
 ## Resume reconciliation
 
+Before editing, read the current work item's scope, preserved requirements, dependencies, repair history, and evidence. Reconcile stale completion labels against the actual source and update the exact next action. A new message, resumed context, or compaction does not reset the accepted milestone.
+
 Check the ledger against native status before dispatching work. Wait for active assignments without resending them. Receive returned results, make their handoff recoverable, and perform available cleanup. Retry previously failed cleanup when relevant; unavailable cleanup does not prevent the parent continuing from its accepted result.
 
 Each supporting conversation receives one assignment. Subsequent work uses a fresh context. Keep old completed rows in project history when they are no longer needed for immediate recovery.

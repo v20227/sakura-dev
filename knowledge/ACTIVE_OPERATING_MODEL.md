@@ -1,6 +1,6 @@
 # Active Operating Model
 
-Codex owns development from natural-language product intent to a usable result. Skills provide focused guidance; Codex selects the relevant tools, sequence, and level of detail from the current request and project evidence.
+Codex owns development from natural-language product intent to a usable result. [Sakura Dev's primary workflow](../skills/sakura-dev/SKILL.md#run-the-primary-workflow) defines project entry, task decomposition, execution, verification, and closure. Stage Skills provide focused guidance inside that workflow.
 
 ## Product decisions and execution
 
@@ -20,7 +20,7 @@ Current explicit user decisions determine product intent. The actual repository 
 
 Project-specific requirements, plans, state, evidence, repair records, handoffs, and summaries belong to that development project in its repository-local `.sakura/` or established equivalent.
 
-Create only records useful to the current work. A small change may need only an existing work item and its verification result. Do not copy every template, fill unused sections, or demand a separate document for every workflow stage.
+For non-trivial development, maintain the accepted scope, decomposed work and dependencies, current acceptance, repair/evidence references, and exact next action before implementation. Existing equivalent records may hold these facts together. A genuinely independent small change may need only an existing work item and its verification result. Do not copy every template, fill unused sections, or demand a separate document for every workflow stage. Read-only requests do not authorize creating or changing project records.
 
 Each fact has one authoritative record:
 
@@ -28,7 +28,7 @@ Each fact has one authoritative record:
 |---|---|
 | `PROJECT.md` | Stable product intent, accepted decisions, canonical terms, technical baseline, run commands |
 | `ROADMAP.md` | Accepted milestone, workstream order, dependencies, queue status, deferred scope |
-| `CURRENT_WORKSTREAM.md` | Current result, scope, acceptance results, short plan, repair history, completion decision |
+| `CURRENT_WORKSTREAM.md` | Current result, scope, acceptance results, ordered work items and their execution state, repair history, completion decision |
 | `STATE.md` | Resume pointers, exact next action, blockers, supporting-context handoff and cleanup ledger |
 | `ARCHITECTURE.md` | Current module locations, frontend/backend boundaries, contracts, data ownership, dependency directions |
 | `EVIDENCE.md` | Executed checks, tested source or artifact, environment, results, validity, evidence locations |
@@ -36,6 +36,8 @@ Each fact has one authoritative record:
 | Task brief, when needed | Immutable assignment input; its runtime status belongs to the context ledger |
 
 Other records reference these locations or IDs. Do not duplicate mutable versions, acceptance results, repair counters, architecture changes, or handoff status across files. The current workstream owns proposed changes; after verification, update the stable architecture or project decisions that actually changed.
+
+Update the relevant authoritative record when accepting a requirement change, selecting or completing an item, observing a failure, receiving a review, or handing off the work. Update resume pointers before ending a development turn. After interruption or compaction, check the current item, preserved requirements, failed approaches, and source-bound evidence before editing. Correct stale completion claims against actual facts; do not backfill unobserved verification as if it had run.
 
 On adopting this layout in an existing project, reuse equivalent records. Reconcile conflicting facts with current user decisions and repository evidence. Preserve unresolved differences and historical evidence; do not start a second live record system or delete unique work during migration.
 

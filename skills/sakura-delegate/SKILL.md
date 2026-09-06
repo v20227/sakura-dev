@@ -26,6 +26,7 @@ Codex writes the prompt from the accepted outcome and verified project facts. Th
 Start with `You are the [specialist] for this responsibility.` Explain the expertise and focus useful to the task. In cohesive prose, include:
 
 - one exact responsibility, intended result, and scope split from the parent;
+- the parent work item and acceptance/check references when the assignment supports a development mainline;
 - the relevant project path, source baseline, accepted decisions, and existing evidence;
 - allowed read scope, exclusive write scope if any, and exclusions;
 - authority limits, acceptance checks, and the concise return package;
