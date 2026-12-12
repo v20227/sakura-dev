@@ -1,7 +1,7 @@
 {
   "name": "sakura-dev",
-  "version": "0.200.00+codex.20261209112500",
-  "description": "Layered AI software engineering workflow (Lite + Full) with question-first scoping, local Git state recovery, progressive references/, hard verification gates, and two-failure escalation.",
+  "version": "0.300.00+codex.20261212042959",
+  "description": "Recover real project state, finish authorized work in dependency order, and verify behavior against the exact inputs before handoff.",
   "author": {
     "name": "Sakura Dev"
   },
@@ -18,8 +18,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Sakura Dev",
-    "shortDescription": "Lite + Full AI 开发边界工作流（Git 状态恢复、反问定界、references 分层迭代与实证验收）",
-    "longDescription": "面向个人工具、插件与多模块工程的分层 AI 研发工作流。热路径仅需 2 个文件与本地 Git，冷路径按需加载 references/ 与独立只读审查，守住真实验证与两次失败熔断底线。",
+    "shortDescription": "从需求到真实验收，支持跨会话续做、独立审查和按问题诊断",
+    "longDescription": "小修复直接复现并验证。复杂任务按依赖持续推进，记录验证对应的代码版本，相关改动后重开验收。打包、安装、发布分别确认结果。",
     "developerName": "Sakura Dev",
     "category": "Productivity",
     "capabilities": [
@@ -28,9 +28,9 @@
       "Write"
     ],
     "defaultPrompt": [
-      "我有一个想做的小工具想法，先用选择题帮我理清第一版范围再开工。",
-      "继续这个项目：先通过本地 Git 和 WORK.md 恢复现场，只推进下一个未完成里程碑。",
-      "参考这个 GitHub 链接的设计思路，按 Clean-room 原则提炼成 references 卡片并规划当前功能。"
+      "继续这个项目，核对上次进度和代码差异，完成已确认的剩余任务。",
+      "先只读检查当前版本，找出哪些行为还没有验收证据。",
+      "这个问题已经修过两次，先查失败历史，用新的证据定位原因。"
     ]
   }
 }

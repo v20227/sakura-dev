@@ -1,12 +1,8 @@
-# Reference: Public Release Boundary
+# Sakura Dev distribution
 
-Load during `sakura-release`.
+Use only for this plugin. Work from the repository root. Use Python 3.9+.
 
-## Allowed in Public Tree
-- Root docs & governance: `README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `MIGRATION_GUIDE.md`, `.gitignore`, optional `LICENSE`.
-- Plugin & host adapters: `.codex-plugin/plugin.json`, `adapters/*.md`, `examples/marketplace.json`.
-- Workflow core: `knowledge/*.md`, `skills/*/SKILL.md`, `skills/*/references/*.md`, `templates/lite/*.md`, `templates/full/*.md`.
-- Docs & scripts: `docs/*.md`, `scripts/build-public-release.sh`, `scripts/verify-public-release.sh`, `.github/*`.
-
-## Strictly Excluded
-- `evals/`, `archive/`, `.sakura/` private project states, `.env*`, local logs, OS junk (`.DS_Store`), and any token/key patterns.
+- Check source inputs with `python3 -B scripts/release.py source .` and `sh scripts/test-release-scripts.sh .`. Run the workflow tests in a development checkout.
+- Build with `sh scripts/build-public-release.sh . "$DEST"` into a new external directory. Run `sh scripts/verify-public-release.sh "$DEST"`. Keep exact shipped paths in scripts/release.py. Refuse linked or missing files. Keep private archives, work records, host settings, development tests and unlisted notes out of the distribution.
+- Use the display version in the current headings, changelog and plugin metadata. A local marketplace uses a local path. Do not claim any remote tag exists without checking.
+- Verify discovery, identity and actual load at the intended endpoint. Stop at the requested endpoint. Never publish a private development repository or its history as the distribution.

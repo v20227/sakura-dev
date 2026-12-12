@@ -9,7 +9,7 @@
 4. **提交前必须跑校验脚本**：
 
 ```bash
-sh scripts/verify-public-release.sh .
+python3 -B scripts/release.py source .
 ```
 
 所有 PR 均由维护者 `@v20227` 人工审查后合入。

@@ -1,22 +1,13 @@
 ---
 name: sakura-release
-description: Prepare sanitized public release trees, verify cross-file version consistency and secret hygiene via declarative scripts, and guide clean GitHub Release tagging. Use when preparing a public release or updating marketplace metadata.
+description: Package a user's software, verify a local installation or prepare an explicitly authorized release. Apply Sakura Dev's own distribution rules only when packaging the plugin itself.
 ---
 
 # Sakura Release
 
-Ship clean, reproducible, secret-free public releases. Follow `../../knowledge/OPERATING_MODEL.md` and load `references/public-release-boundary.md`.
+Apply the [operating model](../../knowledge/OPERATING_MODEL.md). Identify the requested endpoint before running any release step.
 
-## Execute release pipeline
-
-1. **Check Git cleanliness and release scope.**
-   - Run `git status -sb` and review `git diff` since the last release tag.
-   - Ensure no private logs, `evals/`, `archive/`, or temporary artifacts are staged.
-2. **Align versions in one single bump event.**
-   - Keep display version (`0.XXX.XX`) and manifest version (`0.XXX.XX+codex.YYYYMMDDHHMMSS`) synchronized across `.codex-plugin/plugin.json`, `README.md`, `CHANGELOG.md`, `docs/DEVELOPMENT_REPORT.md`, and `examples/marketplace.json` (`v0.XXX.XX`).
-   - Do not create duplicate version-bump commits.
-3. **Run automated build and verification gates.**
-   - Run `sh scripts/verify-public-release.sh .` and `sh scripts/build-public-release.sh . /tmp/sakura-release-check`.
-   - Both must exit `0` with zero warnings or unexpected files.
-4. **Tag and publish.**
-   - Commit the verified release state, tag `v<displayVersion>`, push to GitHub, and verify `examples/marketplace.json` points to that exact tag.
+1. Read the project's documented checks, platform, package format, version policy, accepted release baseline and recovery path. Respect uncommitted work. Use project commands for other products. For Sakura Dev itself only, load the [distribution contract](references/public-release-boundary.md).
+2. Build into a fresh destination. Verify actual contents against required assets, notices, version and exclusions. Protect source records. Inspect the built artifact, run its entrypoint in a clean environment and verify a real action. For an upgrade, preserve data and the previous installation. Record artifact digest and runtime.
+3. Local packaging stops at a verified local artifact. Installation requires an installation request and a confirmed target. Verify the active version and entrypoint separately from an isolated profile. Use [release history](../../templates/full/RELEASE.md) only where needed.
+4. Publish, push a release, deploy or tag only when the requested action and destination are authorized. Confirm the remote reference, payload and install path after release. An example ref, a local commit and a passing build do not prove a remote release.

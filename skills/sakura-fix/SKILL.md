@@ -1,25 +1,14 @@
 ---
 name: sakura-fix
-description: Evidence-driven root-cause debugging with local Git failure isolation, cross-turn two-failure escalation, and automatic anti-example capture into AGENTS.md or references/. Use whenever a build, test, runtime check, or user-reported behavior fails.
+description: Diagnose a failing test, user-visible defect or regression. Retain distinct problem histories across sessions and change diagnostic strategy after repeated failed repairs.
 ---
 
 # Sakura Fix
 
-Fix reproducible failures by root cause, stop blind retry loops, and prevent repeat mistakes. Follow `../../knowledge/OPERATING_MODEL.md`.
+Apply the [operating model](../../knowledge/OPERATING_MODEL.md). Preserve the current diff, including staged and new files. If asked only to diagnose, stop at findings without editing.
 
-## Diagnose, fix, and capture lessons
-
-1. **Bind the failure to real evidence.**
-   - Reproduce or inspect the exact error output, failing check, and `git diff`.
-   - If the failure invalidates a previously checked milestone in `WORK.md`, reopen (uncheck) that milestone immediately.
-2. **Enforce the Two-Failure Circuit Breaker.**
-   - Track failed attempts in `WORK.md` (do not reset failure count across turns).
-   - **After 1 failed fix:** Do not retry the same patch or explanation without new diagnostic evidence.
-   - **After 2 consecutive failed fixes on the same root issue:** Stop patching immediately. Isolate the failed state cleanly (via `git diff` / branch / stash without destroying user work), and either:
-     - Delegate a fresh read-only diagnosis via `sakura-delegate` with only reproduction steps + failed paths, OR
-     - Present 2–3 concrete root-cause hypotheses and options to the user for decision.
-3. **Verify the fix and check regressions.**
-   - Re-run the original failing command plus the project verification gate in `AGENTS.md`.
-   - Stop once real evidence confirms the fix; do not run redundant verification loops.
-4. **Capture recurring lessons (Anti-example loop).**
-   - Whenever a fix resolves a repeated mistake, framework gotcha, or user preference correction, propose adding a 1-line `Do NOT ...` rule to `AGENTS.md` (project-specific) or updating a `skills/*/references/*.md` card (cross-project).
+1. Reproduce the original behavior or inspect its exact evidence. Identify the failure by action, expected result and stable symptom. Reopen affected claims. Initial reproduction, unavailable tools and unrelated failures do not consume a repair attempt.
+2. Keep the same issue ID across conversations. For each failed repair record the attempted hypothesis, what changed and new evidence. Never retry the same idea without a differentiating observation.
+3. After two consecutive failed repairs on one issue, pause that direction. Preserve its history, seek a fresh read-only diagnosis via sakura-delegate where allowed, or isolate a smaller reproduction and gather different evidence locally. Resume only with a distinct evidence-backed hypothesis. Do not reset the count on a new turn, silently stash user work, or block unrelated ready work.
+4. Re-run the original reproduction, a preservation case and applicable project checks. Resolve only the matching issue with current evidence. A reopened regression invalidates dependent review. Stop when the accepted result is established.
+5. Prefer a regression test for a recurring fault. Capture a concise project rule only when a known recurrence warrants it. Consolidate obsolete rules. Keep cross-project suggestions separate until authorized.

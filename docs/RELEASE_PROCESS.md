@@ -1,15 +1,6 @@
-# Release Process
+# 交付流程
 
-1. 在发布分支同步更新以下 5 处版本号（例如 `0.200.00`）：
-   - `.codex-plugin/plugin.json`（`0.200.00+codex.20261209112500`）
-   - `README.md`
-   - `CHANGELOG.md`
-   - `docs/DEVELOPMENT_REPORT.md`
-   - `examples/marketplace.json`（`ref: "v0.200.00"`）
-2. 运行全量校验与脱敏构建测试：
-   ```bash
-   sh scripts/verify-public-release.sh .
-   sh scripts/build-public-release.sh . /tmp/sakura-release-test
-   rm -rf /tmp/sakura-release-test
-   ```
-3. 提交、合入 `main`、打 annotated tag `v0.200.00` 并推送至 GitHub 创建 Release。
+1. 按维护者确认的版本设置插件清单、README、变更记录首项、运行契约和开发文档标题。插件版本在展示版本后追加构建时间。
+2. 运行源仓验证、行为测试、分发测试，并在独立目录构建。严格检查最终分发目录和内容摘要。
+3. 本地升级前保存原目录和配置，检查正在使用的来源。用宿主安装命令启用，再核对列表和实际文件。遇到异常保留证据并恢复旧目录。
+4. 只有明确授权的公开发布才使用独立的公开仓库。核实发布内容、远端标签和从标签安装的结果。私有开发分支和本地市场示例均不代表已经公开发布。

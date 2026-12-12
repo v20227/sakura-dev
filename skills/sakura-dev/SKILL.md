@@ -1,26 +1,15 @@
 ---
 name: sakura-dev
-description: Entry router for Sakura Dev. Restores real workspace state via local Git and WORK.md, classifies requests into Lite or Full mode, and routes to the minimal required skill without loading unnecessary context. Use at the start of any new project, continuation, feature request, or bug report.
+description: Lead software work from an idea, feature, bug, or continuation through verified delivery. Resolve interrupted projects, stale progress, and connected changes. Keep reviews and questions read-only.
 ---
 
 # Sakura Dev
 
-Fast entry point for every coding session. Follow `../../knowledge/OPERATING_MODEL.md`.
+Use the shared [operating model](../../knowledge/OPERATING_MODEL.md). The user's accepted outcome determines when to stop. A delegated assignment never takes over the lead's plan.
 
-## Route and restore state
-
-1. **Inspect real state first (Local Git + hot files).**
-   - If inside a Git repository, run `git status -sb` and `git log -n 5 --oneline` to ground yourself in actual branch, uncommitted edits, and recent checkpoints.
-   - Read root `AGENTS.md` (project rules and anti-examples) and `WORK.md` (confirmed scope and active milestone) if present.
-   - Only read `.sakura/ARCHITECTURE.md` or `.sakura/RELEASE.md` if they already exist or the project is Full mode.
-2. **Select the right mode.**
-   - **Lite Mode (default):** Personal tools, plugins, scripts, prototypes, or single-module apps. Use `AGENTS.md` + `WORK.md` only.
-   - **Full Mode:** Multi-module repos, frontend/backend contract separation, or versioned public releases.
-3. **Dispatch to the minimal next skill.**
-   - New or ambiguous idea, or GitHub reference link to digest -> `sakura-scope`.
-   - Clear active milestone ready to implement -> `sakura-build`.
-   - Reproducible error, test failure, or user-reported bug -> `sakura-fix`.
-   - Explicit review, security audit, code simplification, or Full-mode milestone sign-off -> `sakura-audit`.
-   - Public packaging, version bump, or GitHub Release -> `sakura-release`.
-   - Pure read-only question or quick explanation -> answer directly without modifying files.
-4. **Protect user velocity.** Never create 8-file `.sakura/` scaffolding for a Lite project, and never skip `AGENTS.md` anti-examples.
+1. Identify the requested action, target project, actual launch path and prior decisions. Answer a pure question directly. Keep analysis and diagnosis read-only. Do not initialize records for a discussion.
+2. On continuation, read applicable instructions, relevant parts of WORK.md or the existing equivalent, and the current Git state. For a multi-step task, handoff or stale claim, run the read-only [project check](scripts/project_check.py) with Python 3.9+, passing the project root and, if known, `--base <verified-ancestor> --paths`. A finding requests reconciliation. Inspect actual changes, including files outside ordinary diff output. Reuse legacy records without duplicating them. Distinguish no Git, no commits and no known baseline.
+3. Record only missing decisions, the next eligible task, dependencies, preserved behavior and checks. Existing approval carries forward. A draft stays pending until the specific unresolved decision is answered. Keep unrelated authorized work moving.
+4. Route by intent. Use sakura-scope for product decisions and references, sakura-build for approved work, sakura-fix for a failing path, sakura-audit for review, sakura-delegate for isolated assignments and sakura-release for packaging or delivery. Direct stage entry follows the same rules.
+5. For complex or interrupted work, use the [workflow commands](references/workflow.md) and [local gate](scripts/gate.py) if the project can use a managed block in WORK.md. Otherwise preserve equivalent evidence in the established tracker. Never create a second source of truth. No automation is needed for one isolated fix.
+6. After each result, reconcile remaining requirements. Continue the next authorized item until complete, blocked by a real dependency, or paused by the user. Report verified entrypoint, result and residual gaps. Do not infer install or publish from a build.

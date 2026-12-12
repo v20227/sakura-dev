@@ -1,21 +1,13 @@
 ---
 name: sakura-audit
-description: Independent read-only review covering milestone acceptance verification, security path analysis, and structural simplification. Prevents self-approval on non-trivial workstreams. Use before Full-mode milestone sign-off, before release, or when the user asks for review, security audit, or cleanup.
+description: Perform read-only verification, independent milestone review, security assessment or behavior-preserving simplification review. Use before final approval of connected or high-impact changes.
 ---
 
 # Sakura Audit
 
-Read-only quality gate that combines verification review, security audit, and structural simplification without bloating everyday turns. Follow `../../knowledge/OPERATING_MODEL.md`.
+Apply the [operating model](../../knowledge/OPERATING_MODEL.md). Leave product files and progress untouched. For a Full or high-impact sign-off, use a fresh independent reviewer via sakura-delegate. If unavailable, provide a self-check labelled pending independent review.
 
-## Run independent read-only review
-
-1. **Preserve read-only independence.**
-   - Never edit product code during an audit unless the user explicitly transitions to `sakura-build` or `sakura-fix`.
-   - For non-trivial Full-mode workstreams, run this audit in a fresh context via `sakura-delegate` so the implementing context never self-approves.
-2. **Select the audit mode(s) and load matching references.**
-   - **`verify` (default):** Inspect real `git diff`, surrounding code, and actual command outputs against `WORK.md` acceptance criteria and `AGENTS.md` anti-examples. Reject skipped checks, mocked persistence, or Clean-room violations.
-   - **`security`:** Load `references/security-checklist.md`. Trace untrusted inputs to sensitive sinks; separate verified risks from unverified hypotheses.
-   - **`simplify`:** Load `references/simplify-checklist.md`. Identify dead code, duplicated logic, and blurred module boundaries while keeping external behavior and contracts unchanged.
-3. **Report crisp verdict and findings.**
-   - Return one clear verdict: `PASS`, `PASS_WITH_NOTES`, `FIX_REQUIRED`, or `BLOCKED` (supporting subagents return `RECOMMEND_PASS` / `FINDINGS` / `BLOCKED`).
-   - List each finding with file path, concrete risk, and smallest fix path.
+1. Start from the user outcome, preserved behavior, baseline, current source, tests and runtime evidence. Derive a counterexample independently. Examine changes since the accepted baseline and separately inspect staged, unstaged and untracked paths. Check overlapping paths in both versions. Include code reached dynamically, dependencies, relevant generated files and the actual artifact. Missing scope or baseline limits the verdict.
+2. Compare every acceptance condition with the observed result and matching source identity. An earlier check with changed inputs needs revalidation. Test risky behavior in an isolated fixture when possible. Distinguish observed facts from inference. Never claim a skipped check passed.
+3. For a security review load [security](references/security-checklist.md). For structural simplification load [simplify](references/simplify-checklist.md). Report concrete impact and smallest correction with path and evidence. Separate blockers from optional improvements.
+4. Return PASS, PASS_WITH_NOTES, FIX_REQUIRED or BLOCKED and the reviewed identity. A supporting reviewer returns RECOMMEND_PASS, FINDINGS or BLOCKED. Only the lead records the independent decision, rechecks the reviewed identity and closes after all required evidence is present.

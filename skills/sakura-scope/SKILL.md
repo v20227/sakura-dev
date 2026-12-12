@@ -1,23 +1,14 @@
 ---
 name: sakura-scope
-description: Clarify requirements, digest optional GitHub reference links, and lock in a minimal vertical-slice plan before coding. Enforces a 3-5 multiple-choice Discovery Gate when requirements are ambiguous, and writes concise WORK.md / AGENTS.md baselines. Use for new tools, unclear features, or reference-driven scoping.
+description: Turn ambiguous product requests or external examples into scoped software behavior, preserved constraints, acceptance checks, and dependency-ready work. Use when a product decision matters.
 ---
 
 # Sakura Scope
 
-Turn fuzzy ideas or external references into a crisp, approved v1 boundary in under 2 minutes. Follow `../../knowledge/OPERATING_MODEL.md`.
+Apply the [operating model](../../knowledge/OPERATING_MODEL.md). Read the user's goal and existing project before asking anything.
 
-## Clarify and lock scope
-
-1. **Digest GitHub links if provided (Read-only + Clean-room).**
-   - If the user shares GitHub repos, Issues, PRs, or docs, consult `references/github-reference-intake.md`.
-   - Extract patterns, constraints, and interface ideas only; never copy third-party source code.
-2. **Apply the Discovery Gate when requirements are underspecified.**
-   - If the user's goal is vague (e.g., "I want to build a tool for X" without clear inputs/outputs, UI layout, or v1 cuts), **do not write implementation code yet**.
-   - Ask **3 to 5 concise multiple-choice questions** covering: (a) core use case & inputs/outputs, (b) runtime form factor & layout constraints, (c) explicit v1 non-goals (what to cut).
-   - If the user already gave an explicit, unambiguous target, skip questions and proceed directly to step 3.
-3. **Write or update the 2 hot files.**
-   - Ensure `AGENTS.md` exists (from `../../templates/lite/AGENTS.md`) with tech stack, UI baseline, `Do NOT` anti-examples, and the single verification command.
-   - Summarize the confirmed scope into `WORK.md` (from `../../templates/lite/WORK.md`): keep the spec section to **15 lines max**, and break delivery into **3 to 5 independently testable vertical milestones**.
-   - In Full mode only, also initialize `.sakura/ARCHITECTURE.md` from `../../templates/full/ARCHITECTURE.md`.
-4. **Confirm before building.** For newly scoped tools or major direction changes, show the 15-line confirmation sheet and wait for user approval before handing off to `sakura-build`.
+- Identify the user action and visible result, actual runtime, data to preserve and explicit exclusions. For external designs use [reference intake](references/github-reference-intake.md). Respect the project's reuse and licensing constraints. Compare options using the same user-facing criteria.
+- Resolve reversible implementation details from evidence. Ask only about missing choices that change behavior, cost, access or irreversible consequences. Offer a concrete recommendation. No fixed question count, milestone count or repeated approval of explicit scope.
+- For discussion, show the tradeoff without writing project files. For authorized work, reuse the current tracker. Distinguish draft, confirmed and excluded items. Preserve prior decisions unless superseded. Mark the one pending choice and its effect if unfinished.
+- Decompose connected changes into small observable outcomes with owner, dependencies, retained behavior, acceptance and a validation path. Include integration and first use. One small change needs only its own test.
+- If the project needs new files, adapt [project rules](../../templates/lite/AGENTS.md) and [the work summary](../../templates/lite/WORK.md). Use [architecture notes](../../templates/full/ARCHITECTURE.md) only for real contracts. Keep established local conventions. Begin the first ready item immediately when authorized.

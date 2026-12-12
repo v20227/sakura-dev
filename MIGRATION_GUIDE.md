@@ -1,47 +1,13 @@
-# 从 `0.100.12` 迁移到 `0.200.00` 操作指南
+# 升级到 0.300.00
 
-本压缩包已完整保留原版 `LICENSE`、完整 `CHANGELOG.md` 历史记录以及 `.github/ISSUE_TEMPLATE/`，且主入口保留为 `skills/sakura-dev/`（无破坏性改名）。
+先查看当前来源、已安装版本和未提交工作，保留源仓及可恢复副本。新版本在独立目录生成。不要清空个人市场、删除旧记录或从私有开发目录直接公开发布。
 
-## 1. 在本地仓库切新分支
+已有工作单可继续使用。若仍由旧进度文件跟踪，先核对目标、失败历史与下一步，再决定是否迁移。首次启用验证工具会在 WORK.md 末尾添加受管理的区块。保留区块外文字，将同一活动任务的状态集中在一处。
 
-```bash
-cd using-sakura-dev
-git status
-git checkout -b refactor/v0.200.00
-```
+升级完成后核对插件列表中的版本、实际目录和七个入口。在新对话中用只读请求验证接手行为。若当前宿主只加载旧版本，保留旧安装并检查来源选择。
 
-## 2. 清理旧目录并解压覆盖
+在私有开发检出中，Mac 上从本地原版 0.200.00 更新已有的个人市场插件，可在 Finder 双击根目录的 Upgrade-Sakura-Dev.command。程序检查当前来源和全部旧文件，检测到差异会停止。它先输出备份目录再应用改动。手动恢复时把备份目录作为参数传入。
 
-清理旧版 `skills/`（12 个旧 Skill）和 `templates/.sakura/` 等目录（保留 `.git`）：
-
-```bash
-rm -rf skills templates knowledge docs scripts examples .codex-plugin adapters .github
-```
-
-然后将 `using-sakura-dev-v0.200.00.zip` 解压覆盖到仓库根目录。
-
-## 3. 运行内置校验、脱敏构建与正/负面自测
-
-```bash
-sh scripts/verify-public-release.sh .
-sh scripts/test-release-scripts.sh .
-```
-
-确认输出 `PASS` 及 `ALL 7 POSITIVE & NEGATIVE TESTS PASSED!`。
-
-## 4. 提交、合并并打 Release Tag
-
-```bash
-git add -A
-git commit -m "refactor: v0.200.00 layered 7-skill workflow with git state and references"
-git push -u origin refactor/v0.200.00
-```
-
-合入 `main` 后打上对应 Tag：
-
-```bash
-git checkout main
-git merge --no-ff refactor/v0.200.00
-git tag -a v0.200.00 -m "Release v0.200.00"
-git push origin main --tags
+```sh
+./Upgrade-Sakura-Dev.command --rollback "$BACKUP"
 ```

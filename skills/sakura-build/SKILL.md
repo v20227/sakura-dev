@@ -1,29 +1,14 @@
 ---
 name: sakura-build
-description: Implement exactly one active milestone from WORK.md within AGENTS.md boundaries, run the project's real verification command in the same turn, and prepare a clean local Git checkpoint. Use when scope is confirmed and ready for implementation.
+description: Implement approved software outcomes in dependency order, verify real behavior in the same turn and continue until the accepted work is delivered. Use for a feature, refactor or ready task.
 ---
 
 # Sakura Build
 
-Execute one vertical milestone cleanly and verify it with real command output before stopping. Follow `../../knowledge/OPERATING_MODEL.md`.
+Use the [operating model](../../knowledge/OPERATING_MODEL.md). Recover actual state and acceptance before editing, including on direct invocation. If work is already defined, reuse it. Never require a project template for a small fix.
 
-## Implement and verify in one tight loop
-
-1. **Read hot constraints and load matching references.**
-   - Read `AGENTS.md` and the single active unchecked milestone in `WORK.md`.
-   - Load domain references **only if applicable**:
-     - Desktop fixed-viewport UI -> `references/desktop-fixed-viewport.md`
-     - DeepSeek Harness (DSH) Cordis plugin -> `references/dsh-cordis-plugin.md`
-2. **Stay strictly inside milestone scope.**
-   - Implement **only** the current milestone; do not prematurely build later milestones or add unrequested features (auth, cloud sync, complex settings, speculative abstractions).
-   - Touch only files required for this milestone; do not refactor unrelated code.
-   - Never use mock data to fake local persistence when real file I/O is required.
-3. **Run the hard verification gate (same turn).**
-   - Execute the verification command defined in `AGENTS.md` (typecheck, build, tests, or local load check).
-   - For persistence features, verify real write -> reload/restart -> read consistency.
-   - Never treat `skipped`, `unavailable`, or compile-only checks as full behavioral `PASS`.
-   - If verification fails, hand off to `sakura-fix` rather than silently weakening assertions.
-4. **Update `WORK.md` and checkpoint with local Git.**
-   - Record exact command output summary in `WORK.md` and check off the milestone only when all checks pass.
-   - If a later change breaks a previously checked milestone, uncheck it immediately (Reopen on Regression).
-   - Suggest or create a clean milestone commit (e.g., `feat(m1): ...`) once verified, without force-pushing or deploying without user consent.
+1. Pick one ready outcome. Check existing behavior and scoped changes, identify the test that would fail, then implement the smallest complete path. For shared interfaces include callers and data ownership. Preserve unrelated user work. Use [desktop layout](references/desktop-fixed-viewport.md) only for fixed panes and [DSH](references/dsh-cordis-plugin.md) only for its host.
+2. Exercise the changed path and a relevant failure or preservation case. Run the project's required checks. For storage write, restart and compare actual content. For UI use the intended launch entry, test an interaction and inspect the result at relevant sizes. For performance compare equivalent datasets, builds, sample counts and conditions while checking correctness.
+3. Record expected and actual behavior, environment, tested source or artifact, command and exit status together. Skips, unavailable environments and compilation alone do not prove runtime behavior. On failure enter sakura-fix. Do not weaken tests to obtain success.
+4. A change to covered code invalidates its dependent checks and review. For Full or high-impact work mark verified work pending independent review. Hand off to sakura-audit with the full diff scope and evidence. An implementer cannot sign their own independent review.
+5. Reconcile all accepted items and proceed to the next ready one within the same request. Keep commits scoped and authorized. Give the actual entrypoint and identify any difference between the tested copy and the user's installation. Keep publication separate.
